@@ -1,16 +1,63 @@
 import { useRouter } from 'expo-router';
 import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
-import { Pressable, StatusBar, StyleSheet, Text, View } from 'react-native';
+import { SymbolView } from 'expo-symbols';
+import { useState } from 'react';
+import { StatusBar, StyleSheet, Text, View } from 'react-native';
 
+import { Button } from '@/components/button';
 import { AppTheme, Palette, Spacing } from '@/constants/theme';
 import { useAuth } from '@/contexts/auth-context';
 
 export default function OnboardingScreen() {
   const router = useRouter();
-  const { completeOnboarding } = useAuth();
+  const { completeOnboarding, signIn } = useAuth();
+  const [step, setStep] = useState(0);
+
+  const steps = [
+    {
+      image: require('@assets/images/onboarding/step-1.png'),
+      title: 'AI That Knows Your Style',
+      subtitle: 'Get instant, personalized makeup and outfit suggestions designed just for you.',
+    },
+    {
+      image: require('@assets/images/onboarding/step-2.png'),
+      title: 'Meet Your AI Styling Expert',
+      subtitle:
+        'Powered by advanced AI, get personalized makeup and fashion recommendations tailored to your unique features, style, and occasion — instantly.',
+    },
+    {
+      image: require('@assets/images/onboarding/step-3.png'),
+      title: 'From Look To Service – All in One Place',
+      subtitle:
+        'Discover the right beauty experts and book personalized services that bring every look to life.',
+    },
+    {
+      image: require('@assets/images/onboarding/step-4.png'),
+      title: 'Let’s Join with Us',
+      subtitle:
+        'Discover personalized beauty and fashion recommendations, tailored to your unique style and occasion.',
+    },
+  ];
+  const currentStep = steps[step];
 
   const handleContinue = () => {
+    if (step < steps.length - 1) {
+      setStep((current) => current + 1);
+      return;
+    }
+
+    completeOnboarding();
+    router.replace('/login');
+  };
+
+  const handleJoin = () => {
+    completeOnboarding();
+    signIn();
+    router.replace('/(app)/(tabs)');
+  };
+
+  const handleJoinWithEmail = () => {
     completeOnboarding();
     router.replace('/login');
   };
@@ -20,7 +67,7 @@ export default function OnboardingScreen() {
       <StatusBar hidden />
       <View style={styles.frame}>
         <Image
-          source={require('@assets/images/onboarding/step-1.png')}
+          source={currentStep.image}
           style={styles.designImage}
           contentFit="cover"
         />
@@ -42,31 +89,65 @@ export default function OnboardingScreen() {
           locations={[0, 0.42, 1]}
           style={styles.bottomOverlay}
         >
-          <Text style={styles.title}>AI That Knows Your Style</Text>
-          <Text style={styles.subtitle}>
-            Get instant, personalized makeup and{'\n'}
-            outfit suggestions designed just for you.
-          </Text>
+          <Text style={styles.title}>{currentStep.title}</Text>
+          <Text style={styles.subtitle}>{currentStep.subtitle}</Text>
 
           <View style={styles.progressRow}>
-            <View style={[styles.progressDot, styles.activeDot]} />
-            <View style={styles.progressDot} />
-            <View style={styles.progressDot} />
+            {steps.map((_, index) => (
+              <View
+                key={index}
+                style={[
+                  styles.progressDot,
+                  index === step && styles.activeDot,
+                ]}
+              />
+            ))}
           </View>
 
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel="Next"
-            style={styles.ctaButton}
-            onPress={handleContinue}
-          >
-            <Text style={styles.ctaText}>Next</Text>
-            <Text style={styles.arrow}>→</Text>
-          </Pressable>
+          {step === steps.length - 1 ? (
+            <View style={styles.joinActions}>
+              <Button
+                label="Join with Google"
+                size="large"
+                variant="secondary"
+                onPress={handleJoin}
+                icon={
+                  <Image
+                    source={require('@assets/images/onboarding/google_icon.png')}
+                    style={styles.googleIcon}
+                    contentFit="contain"
+                  />
+                }
+                iconPosition="left"
+              />
+              <Button
+                label="Join with Email"
+                size="large"
+                variant="active"
+                onPress={handleJoinWithEmail}
+                icon={<SymbolView name="envelope.fill" size={18} tintColor={Palette.white} />}
+                iconPosition="left"
+              />
+              <Text style={styles.loginText}>
+                Already have an account? <Text style={styles.loginAccent}>Sign In</Text>
+              </Text>
+            </View>
+          ) : (
+            <>
+              <Button
+                label={step === steps.length - 2 ? 'Get started' : 'Next'}
+                size="large"
+                variant={step === steps.length - 2 ? 'active' : 'primary'}
+                onPress={handleContinue}
+                icon={<Text style={styles.arrow}>→</Text>}
+                style={styles.ctaButton}
+              />
 
-          <Text style={styles.loginText}>
-            Already have an account? <Text style={styles.loginAccent}>Sign In</Text>
-          </Text>
+              <Text style={styles.loginText}>
+                Already have an account? <Text style={styles.loginAccent}>Sign In</Text>
+              </Text>
+            </>
+          )}
         </LinearGradient>
       </View>
     </View>
@@ -106,10 +187,10 @@ const styles = StyleSheet.create({
     right: 0,
     bottom: 0,
     zIndex: 3,
-    minHeight: 330,
+    minHeight: 300,
     paddingHorizontal: Spacing.four,
-    paddingTop: 68,
-    paddingBottom: 36,
+    paddingTop: 48,
+    paddingBottom: 28,
     alignItems: 'center',
   },
   title: {
@@ -118,7 +199,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   subtitle: {
-    marginTop: 12,
+    marginTop: 8,
     color: Palette.white,
     ...AppTheme.typography.body,
     textAlign: 'center',
@@ -127,7 +208,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: Spacing.two,
-    marginTop: 18,
+    marginTop: 12,
   },
   progressDot: {
     width: 10,
@@ -140,26 +221,25 @@ const styles = StyleSheet.create({
     backgroundColor: Palette.Orange,
   },
   ctaButton: {
-    width: '100%',
-    height: 58,
-    marginTop: Spacing.four,
-    borderRadius: AppTheme.radius.lg,
-    backgroundColor: Palette.primaryButton,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
+    marginTop: 16,
   },
-  ctaText: {
-    color: Palette.white,
-    ...AppTheme.typography.button,
+  joinActions: {
+    width: '100%',
+    gap: 12,
+    marginTop: 16,
+    alignItems: 'center',
   },
   arrow: {
     color: Palette.white,
     fontSize: 20,
     marginLeft: 12,
   },
+  googleIcon: {
+    width: 18,
+    height: 18,
+  },
   loginText: {
-    marginTop: Spacing.four,
+    marginTop: 14,
     color: Palette.white,
     fontSize: 16,
     fontWeight: '500',

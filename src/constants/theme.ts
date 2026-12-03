@@ -29,6 +29,7 @@ export const Palette = {
   shadowInk: '#0F172A',
   linkBlue: '#3C87F7',
   purple: '#86198F',
+  brandPurple: '#AF43F1',
   indigoBlue: '#2F3E8F',
   blue: '#1F6BAE',
   brightBlue: '#3C9FFE',

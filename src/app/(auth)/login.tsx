@@ -1,6 +1,7 @@
 
-import { Pressable, SafeAreaView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { SafeAreaView, StyleSheet, Text, TextInput, View } from 'react-native';
 
+import { Button } from '@/components/button';
 import { Palette } from '@/constants/theme';
 import { useAuth } from '@/contexts/auth-context';
 
@@ -25,13 +26,14 @@ export default function LoginScreen() {
           <Text style={styles.fieldLabel}>Password</Text>
           <TextInput value="••••••••••" style={styles.input} secureTextEntry editable={false} />
 
-          <Pressable style={styles.primaryButton} onPress={signIn}>
-            <Text style={styles.buttonText}>Continue</Text>
-          </Pressable>
+          <Button label="Continue" size="large" variant="primary" onPress={signIn} />
 
-          <Pressable style={styles.secondaryButton}>
-            <Text style={styles.secondaryButtonText}>Create account</Text>
-          </Pressable>
+          <Button
+            label="Create account"
+            size="large"
+            variant="secondary"
+            style={styles.secondaryButton}
+          />
         </View>
       </View>
     </SafeAreaView>
@@ -109,28 +111,7 @@ const styles = StyleSheet.create({
     color: Palette.ink,
     marginBottom: 18,
   },
-  primaryButton: {
-    backgroundColor: Palette.primary,
-    borderRadius: 16,
-    paddingVertical: 16,
-    alignItems: 'center',
-    marginTop: 8,
-  },
-  buttonText: {
-    color: Palette.white,
-    fontSize: 16,
-    fontWeight: '700',
-  },
   secondaryButton: {
-    backgroundColor: Palette.surfaceRaised,
-    borderRadius: 16,
-    paddingVertical: 16,
-    alignItems: 'center',
     marginTop: 12,
-  },
-  secondaryButtonText: {
-    color: Palette.ink,
-    fontSize: 15,
-    fontWeight: '600',
   },
 });
