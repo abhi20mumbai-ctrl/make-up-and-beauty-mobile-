@@ -36,6 +36,12 @@ yarn-error.*
 # typescript
 *.tsbuildinfo
 
+# local editor / agent files
+AGENTS.md
+.vscode/
+.idea/
+
+# example
 example
 
 # generated native folders
