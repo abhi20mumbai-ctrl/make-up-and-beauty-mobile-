@@ -7,20 +7,87 @@ import '@/global.css';
 
 import { Platform } from 'react-native';
 
+export const Palette = {
+  white: '#FFFFFF',
+  ink: '#1C1B1A',
+  inkSecondary: '#60646C',
+  surface: '#F1EFEE',
+  surfaceRaised: '#F7F4F2',
+  border: '#D6D9DD',
+  Orange: '#F47C20',
+  primary: '#2A4067',
+  primaryButton: 'rgba(42,64,103,0.72)',
+  primarySoft: '#607AA7',
+  success: '#2FAF9F',
+  error: '#C94A55',
+  imageOverlayLight: 'rgba(236,236,236,0.28)',
+  imageOverlayMid: 'rgba(220,220,220,0.34)',
+  imageOverlayStrong: 'rgba(205,205,205,0.48)',
+  bottomOverlayStart: 'rgba(255,255,255,0)',
+  bottomOverlayMid: 'rgba(255,255,255,0.28)',
+  bottomOverlayEnd: 'rgba(255,255,255,0.62)',
+  shadowInk: '#0F172A',
+  linkBlue: '#3C87F7',
+  purple: '#86198F',
+  indigoBlue: '#2F3E8F',
+  blue: '#1F6BAE',
+  brightBlue: '#3C9FFE',
+  cobaltBlue: '#0274DF',
+  iconBlue: '#208AEF',
+} as const;
+
+export const AppTheme = {
+  colors: Palette,
+  radius: {
+    sm: 8,
+    md: 16,
+    lg: 18,
+    xl: 24,
+    pill: 999,
+  },
+  typography: {
+    display: {
+      fontSize: 30,
+      lineHeight: 36,
+      fontWeight: '700',
+    },
+    body: {
+      fontSize: 16,
+      lineHeight: 22,
+      fontWeight: '400',
+    },
+    button: {
+      fontSize: 18,
+      lineHeight: 24,
+      fontWeight: '700',
+    },
+  },
+} as const;
+
 export const Colors = {
   light: {
-    text: '#000000',
-    background: '#ffffff',
-    backgroundElement: '#F0F0F3',
+    text: Palette.ink,
+    background: Palette.surface,
+    backgroundElement: Palette.surfaceRaised,
     backgroundSelected: '#E0E1E6',
-    textSecondary: '#60646C',
+    textSecondary: Palette.inkSecondary,
+    primary: Palette.primary,
+    accent: Palette.Orange,
+    border: Palette.border,
+    success: Palette.success,
+    error: Palette.error,
   },
   dark: {
-    text: '#ffffff',
+    text: Palette.white,
     background: '#000000',
     backgroundElement: '#212225',
     backgroundSelected: '#2E3135',
     textSecondary: '#B0B4BA',
+    primary: Palette.primary,
+    accent: Palette.Orange,
+    border: '#4A4D52',
+    success: Palette.success,
+    error: Palette.error,
   },
 } as const;
 

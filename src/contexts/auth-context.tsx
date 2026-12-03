@@ -1,6 +1,8 @@
 
 import {
   createContext,
+  useMemo,
+  useCallback,
   useContext,
   useState,
   type PropsWithChildren,
@@ -8,6 +10,8 @@ import {
 
 type AuthContextType = {
   session: string | null;
+  hasCompletedOnboarding: boolean;
+  completeOnboarding: () => void;
   signIn: () => void;
   signOut: () => void;
 };
@@ -16,17 +20,33 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export function AuthProvider({ children }: PropsWithChildren) {
   const [session, setSession] = useState<string | null>(null);
+  const [hasCompletedOnboarding, setHasCompletedOnboarding] = useState(false);
 
-  const signIn = () => {
+  const completeOnboarding = useCallback(() => {
+    setHasCompletedOnboarding(true);
+  }, []);
+
+  const signIn = useCallback(() => {
     setSession('demo-session');
-  };
+  }, []);
 
-  const signOut = () => {
+  const signOut = useCallback(() => {
     setSession(null);
-  };
+  }, []);
+
+  const value = useMemo(
+    () => ({
+      session,
+      hasCompletedOnboarding,
+      completeOnboarding,
+      signIn,
+      signOut,
+    }),
+    [session, hasCompletedOnboarding, completeOnboarding, signIn, signOut],
+  );
 
   return (
-    <AuthContext.Provider value={{ session, signIn, signOut }}>
+    <AuthContext.Provider value={value}>
       {children}
     </AuthContext.Provider>
   );

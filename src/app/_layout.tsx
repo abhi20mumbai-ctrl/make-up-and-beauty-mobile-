@@ -10,24 +10,16 @@ import { useCallback, useEffect, useState } from 'react';
 import { StyleSheet, useColorScheme, View } from 'react-native';
 
 import { AppSplashScreen } from '@/components/splash-screen';
-import { AuthProvider, useAuth } from '@/contexts/auth-context';
+import { AuthProvider } from '@/contexts/auth-context';
 
 SplashScreen.preventAutoHideAsync();
 
 function RootNavigator() {
-  const { session } = useAuth();
-
   return (
     <Stack screenOptions={{ headerShown: false }}>
-      {/* Logged-out users can access authentication screens */}
-      <Stack.Protected guard={!session} redirectTo="/">
-        <Stack.Screen name="(auth)" />
-      </Stack.Protected>
-
-      {/* Logged-in users can access the main application */}
-      <Stack.Protected guard={!!session} redirectTo="/login">
-        <Stack.Screen name="(app)" />
-      </Stack.Protected>
+      <Stack.Screen name="index" />
+      <Stack.Screen name="(auth)" />
+      <Stack.Screen name="(app)" />
     </Stack>
   );
 }

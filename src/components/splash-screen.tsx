@@ -7,6 +7,8 @@ import {
 } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 
+import { Palette } from '@/constants/theme';
+
 type SplashScreenProps = {
   onFinish: () => void;
 };
@@ -22,10 +24,10 @@ export function AppSplashScreen({ onFinish }: SplashScreenProps) {
     <View style={styles.container}>
       <LinearGradient
         colors={[
-          '#86198F',
-          '#2F3E8F',
-          '#1F6BAE',
-          '#2FAF9F',
+          Palette.purple,
+          Palette.indigoBlue,
+          Palette.blue,
+          Palette.success,
         ]}
         locations={[0, 0.35, 0.7, 1]}
         start={{ x: 0, y: 0 }}
@@ -49,7 +51,7 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: '#2F3E8F',
+    backgroundColor: Palette.indigoBlue,
   },
   logoContainer: {
     width: 120,

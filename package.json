@@ -40,7 +40,10 @@
     "android": "expo start --android",
     "ios": "expo start --ios",
     "web": "expo start --web",
-    "lint": "expo lint"
+    "lint": "expo lint",
+    "figma-plugin:build": "npm --prefix figma-plugin run build",
+    "tokens:generate": "node scripts/generate-design-tokens.js",
+    "tokens:generate:example": "node scripts/generate-design-tokens.js --input design-tokens/figma-tokens.example.json"
   },
   "private": true
 }

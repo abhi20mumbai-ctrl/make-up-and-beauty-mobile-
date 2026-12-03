@@ -1,0 +1,45 @@
+<!doctype html>
+<html>
+  <body style="font-family: Inter, sans-serif; padding: 16px; width: 320px;">
+    <h2>Design Tokens</h2>
+    <p>Export variables and local paint styles as JSON.</p>
+    <button id="export" style="width: 100%; padding: 10px;">Export JSON</button>
+    <pre id="status" style="white-space: pre-wrap; color: #4b5563;"></pre>
+    <script>
+      const button = document.getElementById('export');
+      const status = document.getElementById('status');
+
+      button.addEventListener('click', () => {
+        button.disabled = true;
+        status.textContent = 'Extracting tokens...';
+        parent.postMessage({ pluginMessage: { type: 'EXPORT_TOKENS' } }, '*');
+      });
+
+      window.onmessage = (event) => {
+        const message = event.data.pluginMessage;
+        if (!message) return;
+
+        if (message.type === 'EXPORT_RESULT') {
+          const json = JSON.stringify(message.payload, null, 2);
+          const blob = new Blob([json], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const anchor = document.createElement('a');
+          anchor.href = url;
+          anchor.download = 'figma-tokens.json';
+          anchor.click();
+          URL.revokeObjectURL(url);
+
+          status.textContent =
+            `Exported ${message.payload.summary.variableCount} variables and ` +
+            `${message.payload.summary.colorStyleCount} color styles.`;
+          button.disabled = false;
+        }
+
+        if (message.type === 'EXPORT_ERROR') {
+          status.textContent = `Error: ${message.message}`;
+          button.disabled = false;
+        }
+      };
+    </script>
+  </body>
+</html>

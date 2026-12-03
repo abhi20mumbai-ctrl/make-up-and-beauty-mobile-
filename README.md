@@ -54,3 +54,124 @@ Join our community of developers creating universal apps.
 
 - [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
 - [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+
+## Figma design token workflow
+
+This project includes a local Figma plugin and a dependency-free Node.js generator.
+They produce reusable React Native theme files without modifying existing application theme files.
+
+### Install the Figma plugin locally
+
+1. Open Figma Desktop or Figma in the browser.
+2. Open **Plugins > Development > Import plugin from manifest**.
+3. Select:
+
+   ```text
+   figma-plugin/manifest.json
+   ```
+
+4. Run the plugin from **Plugins > Development > React Native Design Token Exporter**.
+
+### Export variables and styles
+
+In the plugin UI:
+
+1. Open the Figma file that contains the variables and local paint styles.
+2. Select **Export JSON**.
+3. Figma downloads `figma-tokens.json`.
+4. Move or copy it to:
+
+   ```text
+   design-tokens/figma-tokens.json
+   ```
+
+The exporter includes:
+
+- Variable names, IDs, descriptions, scopes, code syntax, and collection metadata
+- Light, dark, and custom variable modes
+- Raw and resolved variable values
+- Variable alias references
+- Local paint/color styles
+- Solid RGBA paint values
+
+### Rebuild plugin code
+
+The plugin source is TypeScript. Compile it after making exporter changes:
+
+```bash
+npm run figma-plugin:build
+```
+
+This generates `figma-plugin/code.js`, which is referenced by the plugin manifest.
+
+### Generate TypeScript theme files
+
+For an exported Figma file:
+
+```bash
+npm run tokens:generate
+```
+
+To validate the generator using the included schema example:
+
+```bash
+npm run tokens:generate:example
+```
+
+The generator creates or updates:
+
+```text
+src/theme/
+  colors.ts
+  spacing.ts
+  typography.ts
+  radius.ts
+  shadows.ts
+  booleans.ts
+  index.ts
+```
+
+Generated files begin with a comment stating that they should not be edited manually.
+The existing [theme.ts](src/constants/theme.ts) is not overwritten.
+
+Optional generator arguments are supported:
+
+```bash
+node scripts/generate-design-tokens.js \
+  --input design-tokens/figma-tokens.json \
+  --output src/theme
+```
+
+### Using generated tokens
+
+Import generated tokens by the barrel:
+
+```tsx
+import { Colors, LightColors, DarkColors, Spacing, Radius } from '@/theme';
+
+<View style={{
+  backgroundColor: LightColors.orange,
+  padding: Spacing.spacing.small,
+  borderRadius: Radius.small,
+}} />
+```
+
+For nested Figma names such as `Primary/Main`, the generator creates nested TypeScript objects:
+
+```tsx
+import { Colors } from '@/theme';
+
+Colors.primary.main
+```
+
+Variable metadata, source names, collection information, aliases, and export details are available in `DesignTokenMetadata`.
+
+### Updating design tokens
+
+1. Change variables or local paint styles in Figma.
+2. Run the Figma plugin again.
+3. Replace `design-tokens/figma-tokens.json`.
+4. Run `npm run tokens:generate`.
+5. Run `npx tsc --noEmit` and `npx expo lint`.
+
+Missing values and unsupported variable types produce warnings without incorrectly converting the token.: Chat with Expo users and ask questions.

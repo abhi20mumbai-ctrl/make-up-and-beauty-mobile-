@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "exportedAt": "2026-12-03T00:00:00.000Z",
+  "fileName": "Example Figma Design",
+  "collections": [
+    {
+      "id": "collection-example",
+      "name": "Primitives",
+      "defaultModeId": "mode-light",
+      "modes": [
+        { "id": "mode-light", "name": "Light" },
+        { "id": "mode-dark", "name": "Dark" }
+      ],
+      "remote": false,
+      "hiddenFromPublishing": false,
+      "variableIds": ["variable-orange", "variable-spacing-sm"]
+    }
+  ],
+  "variables": [
+    {
+      "id": "variable-orange",
+      "name": "Orange",
+      "description": "Primary orange accent",
+      "collectionId": "collection-example",
+      "collectionName": "Primitives",
+      "resolvedType": "COLOR",
+      "hiddenFromPublishing": false,
+      "remote": false,
+      "scopes": ["ALL_SCOPES"],
+      "codeSyntax": {},
+      "valuesByMode": {
+        "mode-light": {
+          "modeName": "Light",
+          "raw": "#F47C20",
+          "resolved": "#F47C20"
+        },
+        "mode-dark": {
+          "modeName": "Dark",
+          "raw": "#F47C20",
+          "resolved": "#F47C20"
+        }
+      }
+    },
+    {
+      "id": "variable-spacing-sm",
+      "name": "Spacing/Small",
+      "description": "Small spacing unit",
+      "collectionId": "collection-example",
+      "collectionName": "Primitives",
+      "resolvedType": "FLOAT",
+      "hiddenFromPublishing": false,
+      "remote": false,
+      "scopes": ["ALL_SCOPES"],
+      "codeSyntax": {},
+      "valuesByMode": {
+        "mode-light": {
+          "modeName": "Light",
+          "raw": 8,
+          "resolved": 8
+        },
+        "mode-dark": {
+          "modeName": "Dark",
+          "raw": 8,
+          "resolved": 8
+        }
+      }
+    }
+  ],
+  "colorStyles": [
+    {
+      "id": "style-primary",
+      "name": "Primary/Main",
+      "value": "#86198F",
+      "opacity": 1
+    }
+  ],
+  "summary": {
+    "collectionCount": 1,
+    "variableCount": 2,
+    "colorStyleCount": 1
+  }
+}

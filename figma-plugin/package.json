@@ -1,0 +1,11 @@
+{
+  "name": "react-native-figma-token-plugin",
+  "private": true,
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@figma/plugin-typings": "^1.117.0",
+    "typescript": "^5.9.3"
+  }
+}
