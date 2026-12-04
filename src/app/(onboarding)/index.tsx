@@ -62,6 +62,11 @@ export default function OnboardingScreen() {
     router.replace('/login');
   };
 
+  const handleSignIn = () => {
+    completeOnboarding();
+    router.replace('/login');
+  };
+
   return (
     <View style={styles.safeArea}>
       <StatusBar hidden />
@@ -129,7 +134,13 @@ export default function OnboardingScreen() {
                 iconPosition="left"
               />
               <Text style={styles.loginText}>
-                Already have an account? <Text style={styles.loginAccent}>Sign In</Text>
+                Already have an account?{' '}
+                <Text
+                  style={styles.loginAccent}
+                  onPress={handleSignIn}
+                >
+                  Sign In
+                </Text>
               </Text>
             </View>
           ) : (
@@ -139,12 +150,27 @@ export default function OnboardingScreen() {
                 size="large"
                 variant={step === steps.length - 2 ? 'active' : 'primary'}
                 onPress={handleContinue}
-                icon={<Text style={styles.arrow}>→</Text>}
+                icon={
+                  <SymbolView
+                    name={{ ios: 'arrow.right', android: 'arrow_forward', web: 'arrow_forward' }}
+                    size={24}
+                    weight="bold"
+                    tintColor={Palette.white}
+                    style={styles.arrowIcon}
+                  />
+                }
                 style={styles.ctaButton}
               />
 
               <Text style={styles.loginText}>
-                Already have an account? <Text style={styles.loginAccent}>Sign In</Text>
+                Already have an account?{' '}
+                <Text
+                  accessibilityRole="link"
+                  onPress={handleSignIn}
+                  style={styles.loginAccent}
+                >
+                  Sign In
+                </Text>
               </Text>
             </>
           )}
@@ -229,10 +255,9 @@ const styles = StyleSheet.create({
     marginTop: 16,
     alignItems: 'center',
   },
-  arrow: {
-    color: Palette.white,
-    fontSize: 20,
-    marginLeft: 12,
+  arrowIcon: {
+    width: 24,
+    height: 24,
   },
   googleIcon: {
     width: 18,

@@ -1,0 +1,10 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="14.4" height="14.4" viewBox="0 0 14.4 14.4" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="lightbulb" clip-path="url(#clip0_0_45)">
+<path id="Vector" d="M9 8.4001C9.12 7.80005 9.42 7.38001 9.9 6.89998C10.5 6.35993 10.8 5.57987 10.8 4.79981C10.8 3.84495 10.4207 2.9292 9.74558 2.25402C9.07045 1.57883 8.15478 1.19952 7.2 1.19952C6.24522 1.19952 5.32955 1.57883 4.65442 2.25402C3.97928 2.9292 3.6 3.84495 3.6 4.79981C3.6 5.39986 3.72 6.11991 4.5 6.89998C4.92 7.32001 5.28 7.80005 5.4 8.4001M5.4 10.8003H9M6 13.2005H8.4" stroke-width="2" stroke-linecap="round" stroke="#6005FB"/>
+</g>
+<defs>
+<clipPath id="clip0_0_45">
+<rect width="14.4" height="14.4" fill="white"/>
+</clipPath>
+</defs>
+</svg>

@@ -1,4 +1,5 @@
 
+import { useRouter } from 'expo-router';
 import { SafeAreaView, StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { Button } from '@/components/button';
@@ -6,7 +7,13 @@ import { Palette } from '@/constants/theme';
 import { useAuth } from '@/contexts/auth-context';
 
 export default function LoginScreen() {
+  const router = useRouter();
   const { signIn } = useAuth();
+
+  const handleContinue = () => {
+    signIn();
+    router.replace('/(app)/(tabs)');
+  };
 
   return (
     <SafeAreaView style={styles.safeArea}>
@@ -26,7 +33,7 @@ export default function LoginScreen() {
           <Text style={styles.fieldLabel}>Password</Text>
           <TextInput value="••••••••••" style={styles.input} secureTextEntry editable={false} />
 
-          <Button label="Continue" size="large" variant="primary" onPress={signIn} />
+          <Button label="Continue" size="large" variant="primary" onPress={handleContinue} />
 
           <Button
             label="Create account"
