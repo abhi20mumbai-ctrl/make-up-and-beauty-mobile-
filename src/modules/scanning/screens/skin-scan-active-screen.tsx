@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Image } from 'expo-image';
 import { CameraView, useCameraPermissions } from 'expo-camera';
 import { router } from 'expo-router';
@@ -43,8 +43,12 @@ function ScanIcon({
 
 export default function SkinScanActiveScreen() {
   const insets = useSafeAreaInsets();
+  const cameraRef = useRef<CameraView>(null);
   const [permission, requestPermission] = useCameraPermissions();
   const askedForCamera = useRef(false);
+  const [cameraReady, setCameraReady] = useState(false);
+  const [capturing, setCapturing] = useState(false);
+  const [photoUri, setPhotoUri] = useState<string | null>(null);
 
   useEffect(() => {
     if (askedForCamera.current || !permission || permission.granted || !permission.canAskAgain) {
@@ -53,6 +57,30 @@ export default function SkinScanActiveScreen() {
     askedForCamera.current = true;
     requestPermission();
   }, [permission, requestPermission]);
+
+  async function takePhoto() {
+    if (!cameraRef.current || !cameraReady || capturing) {
+      return;
+    }
+    setCapturing(true);
+    try {
+      const picture = await cameraRef.current.takePictureAsync({ quality: 0.8 });
+      if (picture?.uri) {
+        setPhotoUri(picture.uri);
+        router.push({
+          pathname: '/scanning/skin-scan-details',
+          params: { photo: picture.uri },
+        });
+      }
+    } finally {
+      setCapturing(false);
+    }
+  }
+
+  function retakePhoto() {
+    setPhotoUri(null);
+    setCameraReady(false);
+  }
 
   return (
     <LinearGradient
@@ -89,8 +117,16 @@ export default function SkinScanActiveScreen() {
         </View>
         <View style={styles.scanner}>
           <View style={styles.oval} collapsable={false}>
-            {permission?.granted ? (
-              <CameraView style={styles.camera} facing="front" mirror />
+            {photoUri ? (
+              <Image source={{ uri: photoUri }} style={styles.camera} contentFit="cover" />
+            ) : permission?.granted ? (
+              <CameraView
+                ref={cameraRef}
+                style={styles.camera}
+                facing="front"
+                mirror
+                onCameraReady={() => setCameraReady(true)}
+              />
             ) : (
               <View style={styles.cameraFallback}>
                 <Text style={styles.cameraFallbackText}>
@@ -110,9 +146,39 @@ export default function SkinScanActiveScreen() {
               </View>
             )}
           </View>
+          {permission?.granted ? (
+            photoUri ? (
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel="Retake photo"
+                onPress={retakePhoto}
+                style={({ pressed }) => [styles.retake, pressed && styles.pressed]}
+              >
+                <Text style={styles.retakeLabel}>Retake</Text>
+              </Pressable>
+            ) : (
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel="Take photo"
+                disabled={!cameraReady || capturing}
+                onPress={takePhoto}
+                style={({ pressed }) => [
+                  styles.shutter,
+                  (!cameraReady || capturing) && styles.shutterDisabled,
+                  pressed && cameraReady && styles.pressed,
+                ]}
+              >
+                <View style={styles.shutterCore} />
+              </Pressable>
+            )
+          ) : null}
           <View style={styles.statusBlock}>
-            <Text style={styles.statusTitle}>Scanning your skin...</Text>
-            <Text style={styles.statusBody}>AI analyzing depth layers</Text>
+            <Text style={styles.statusTitle}>
+              {photoUri ? 'Photo captured' : capturing ? 'Capturing...' : 'Scanning your skin...'}
+            </Text>
+            <Text style={styles.statusBody}>
+              {photoUri ? 'Retake if you want another shot' : 'AI analyzing depth layers'}
+            </Text>
           </View>
         </View>
 
@@ -269,6 +335,36 @@ const styles = StyleSheet.create({
   cameraAllowLabel: {
     color: '#FFFFFF',
     fontSize: 14,
+    fontWeight: '600',
+  },
+  shutter: {
+    width: 72,
+    height: 72,
+    borderRadius: 36,
+    borderWidth: 4,
+    borderColor: '#7C3AED',
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: '#FFFFFF',
+  },
+  shutterCore: {
+    width: 56,
+    height: 56,
+    borderRadius: 28,
+    backgroundColor: '#7C3AED',
+  },
+  shutterDisabled: {
+    opacity: 0.4,
+  },
+  retake: {
+    paddingHorizontal: 20,
+    paddingVertical: 12,
+    borderRadius: 999,
+    backgroundColor: '#7C3AED',
+  },
+  retakeLabel: {
+    color: '#FFFFFF',
+    fontSize: 15,
     fontWeight: '600',
   },
   statusBlock: {
